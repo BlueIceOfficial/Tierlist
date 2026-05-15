@@ -1,6 +1,9 @@
 
-# Let me create the finalized website code and save it to a file
-# This will be the complete, production-ready version
+# Let me create the updated website with MCTiers layout + Blue Ice theme
+# - Hero section with logo (no slogan)
+# - Search in top nav like MCTiers
+# - Top 3 with colored rank backgrounds
+# - Blue ice theme preserved
 
 website_code = '''<!DOCTYPE html>
 <html lang="en">
@@ -86,15 +89,15 @@ website_code = '''<!DOCTYPE html>
             mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
         }
 
-        /* Nav */
+        /* Nav - MCTiers Style */
         nav {
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(6, 9, 20, 0.9);
+            background: rgba(6, 9, 20, 0.95);
             backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--glass-border);
-            padding: 1rem 2rem;
+            padding: 0.8rem 2rem;
         }
 
         .nav-container {
@@ -103,6 +106,7 @@ website_code = '''<!DOCTYPE html>
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 2rem;
         }
 
         .logo {
@@ -110,6 +114,7 @@ website_code = '''<!DOCTYPE html>
             align-items: center;
             gap: 12px;
             text-decoration: none;
+            flex-shrink: 0;
         }
 
         .logo-icon {
@@ -135,41 +140,93 @@ website_code = '''<!DOCTYPE html>
             text-shadow: 0 0 20px var(--ice-glow);
         }
 
-        .nav-links {
+        .nav-center {
             display: flex;
             gap: 2rem;
             align-items: center;
+            flex: 1;
+            justify-content: center;
         }
 
-        .nav-links a {
+        .nav-center a {
             color: var(--silver);
             text-decoration: none;
             font-weight: 500;
             transition: all 0.3s;
             position: relative;
+            font-size: 0.95rem;
         }
 
-        .nav-links a:hover {
+        .nav-center a:hover {
             color: var(--ice-blue);
             text-shadow: 0 0 10px var(--ice-glow);
         }
 
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px; left: 0;
-            width: 0; height: 2px;
-            background: var(--ice-blue);
-            transition: width 0.3s;
-            box-shadow: 0 0 10px var(--ice-glow);
+        .nav-center a.active {
+            color: var(--ice-blue);
         }
 
-        .nav-links a:hover::after { width: 100%; }
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-shrink: 0;
+        }
 
-        /* Hero */
+        .search-nav {
+            position: relative;
+        }
+
+        .search-nav input {
+            padding: 0.6rem 1rem 0.6rem 2.5rem;
+            background: var(--navy-card);
+            border: 1px solid var(--navy-border);
+            border-radius: 8px;
+            color: var(--white);
+            font-size: 0.9rem;
+            width: 200px;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        .search-nav input:focus {
+            border-color: var(--ice-blue);
+            box-shadow: 0 0 15px var(--ice-glow);
+            width: 250px;
+        }
+
+        .search-nav i {
+            position: absolute;
+            left: 0.8rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--silver);
+            font-size: 0.9rem;
+        }
+
+        .discord-btn {
+            background: linear-gradient(135deg, #5865F2, #4752C4);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .discord-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(88, 101, 242, 0.4);
+        }
+
+        /* Hero Section - Logo Only */
         .hero {
             text-align: center;
-            padding: 6rem 2rem 4rem;
+            padding: 4rem 2rem 3rem;
             position: relative;
             overflow: hidden;
         }
@@ -179,14 +236,29 @@ website_code = '''<!DOCTYPE html>
             position: absolute;
             top: 50%; left: 50%;
             transform: translate(-50%, -50%);
-            width: 600px; height: 600px;
+            width: 500px; height: 500px;
             background: radial-gradient(circle, rgba(0, 212, 255, 0.08) 0%, transparent 70%);
             z-index: -1;
         }
 
+        .hero-logo {
+            width: 180px;
+            height: 180px;
+            border-radius: 20px;
+            object-fit: cover;
+            border: 3px solid var(--ice-blue);
+            box-shadow: 0 0 40px var(--ice-glow), 0 0 80px rgba(0, 212, 255, 0.2);
+            animation: logoPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes logoPulse {
+            0%, 100% { box-shadow: 0 0 40px var(--ice-glow), 0 0 80px rgba(0, 212, 255, 0.2); }
+            50% { box-shadow: 0 0 60px var(--ice-glow), 0 0 100px rgba(0, 212, 255, 0.3); }
+        }
+
         .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
+            font-size: 2.5rem;
+            margin-top: 1.5rem;
             background: linear-gradient(135deg, var(--ice-blue), #fff, var(--ice-blue));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -194,134 +266,52 @@ website_code = '''<!DOCTYPE html>
             filter: drop-shadow(0 0 30px rgba(0, 212, 255, 0.3));
         }
 
-        .hero-slogan {
-            font-size: 1.5rem;
-            color: var(--silver);
-            font-weight: 300;
-            letter-spacing: 3px;
-            margin-bottom: 2rem;
-        }
-
-        .hero-slogan span {
-            color: var(--ice-blue);
-            font-weight: 600;
-        }
-
-        .hero-stats {
-            display: flex;
-            justify-content: center;
-            gap: 3rem;
-            margin-top: 3rem;
-            flex-wrap: wrap;
-        }
-
-        .stat-card {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 16px;
-            padding: 1.5rem 2.5rem;
-            text-align: center;
-            backdrop-filter: blur(10px);
-            transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .stat-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 2px;
-            background: linear-gradient(90deg, transparent, var(--ice-blue), transparent);
-        }
-
-        .stat-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--ice-blue);
-            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.1);
-        }
-
-        .stat-value {
-            font-size: 2.5rem;
-            font-weight: 800;
-            color: var(--ice-blue);
-            text-shadow: 0 0 20px var(--ice-glow);
-        }
-
-        .stat-label {
-            color: var(--silver);
-            font-size: 0.9rem;
-            margin-top: 0.5rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
         /* Container */
         .container {
-            max-width: 1400px;
+            max-width: 1000px;
             margin: 0 auto;
-            padding: 2rem;
+            padding: 0 2rem 2rem;
         }
 
-        /* Controls */
-        .controls {
+        /* Tier Filter Tabs */
+        .tier-tabs {
             display: flex;
-            gap: 1rem;
-            margin-bottom: 2rem;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
             flex-wrap: wrap;
-            align-items: center;
+            justify-content: center;
         }
 
-        .search-box {
-            position: relative;
-            flex: 1;
-            min-width: 250px;
-        }
-
-        .search-box input {
-            width: 100%;
-            padding: 0.9rem 1rem 0.9rem 3rem;
+        .tier-tab {
+            padding: 0.5rem 1rem;
             background: var(--navy-card);
             border: 1px solid var(--navy-border);
-            border-radius: 12px;
-            color: var(--white);
-            font-size: 1rem;
-            transition: all 0.3s;
-            outline: none;
-        }
-
-        .search-box input:focus {
-            border-color: var(--ice-blue);
-            box-shadow: 0 0 20px var(--ice-glow);
-        }
-
-        .search-box i {
-            position: absolute;
-            left: 1rem;
-            top: 50%;
-            transform: translateY(-50%);
+            border-radius: 8px;
             color: var(--silver);
-        }
-
-        .filter-select {
-            padding: 0.9rem 1rem;
-            background: var(--navy-card);
-            border: 1px solid var(--navy-border);
-            border-radius: 12px;
-            color: var(--white);
-            font-size: 1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
             cursor: pointer;
-            outline: none;
             transition: all 0.3s;
+            text-transform: uppercase;
         }
 
-        .filter-select:focus { border-color: var(--ice-blue); }
+        .tier-tab:hover {
+            border-color: var(--ice-blue);
+            color: var(--ice-blue);
+        }
 
-        /* Leaderboard */
+        .tier-tab.active {
+            background: linear-gradient(135deg, var(--ice-blue), #0066ff);
+            color: var(--dark-navy);
+            border-color: var(--ice-blue);
+            box-shadow: 0 0 15px var(--ice-glow);
+        }
+
+        /* Leaderboard - MCTiers Style */
         .leaderboard-container {
             background: var(--glass-bg);
             border: 1px solid var(--glass-border);
-            border-radius: 20px;
+            border-radius: 16px;
             overflow: hidden;
             backdrop-filter: blur(10px);
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
@@ -329,21 +319,21 @@ website_code = '''<!DOCTYPE html>
 
         .leaderboard-header {
             display: grid;
-            grid-template-columns: 80px 1fr 120px;
-            padding: 1.2rem 1.5rem;
+            grid-template-columns: 60px 1fr 100px;
+            padding: 1rem 1.5rem;
             background: rgba(0, 212, 255, 0.05);
             border-bottom: 1px solid var(--glass-border);
             font-weight: 600;
             color: var(--silver);
             text-transform: uppercase;
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             letter-spacing: 1px;
         }
 
         .leaderboard-row {
             display: grid;
-            grid-template-columns: 80px 1fr 120px;
-            padding: 1rem 1.5rem;
+            grid-template-columns: 60px 1fr 100px;
+            padding: 0.8rem 1.5rem;
             border-bottom: 1px solid rgba(26, 39, 68, 0.5);
             align-items: center;
             transition: all 0.3s;
@@ -354,44 +344,57 @@ website_code = '''<!DOCTYPE html>
             background: rgba(0, 212, 255, 0.03);
         }
 
-        .leaderboard-row.top-1 {
-            background: linear-gradient(90deg, rgba(255, 215, 0, 0.08), transparent);
-            border-left: 3px solid var(--gold);
+        .leaderboard-row:last-child {
+            border-bottom: none;
         }
 
-        .leaderboard-row.top-1 .rank-number {
-            color: var(--gold);
-            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
-            font-size: 1.5rem;
-        }
-
-        .leaderboard-row.top-2 {
-            background: linear-gradient(90deg, rgba(192, 192, 192, 0.08), transparent);
-            border-left: 3px solid var(--silver-rank);
-        }
-
-        .leaderboard-row.top-2 .rank-number {
-            color: var(--silver-rank);
-            text-shadow: 0 0 20px rgba(192, 192, 192, 0.4);
-            font-size: 1.3rem;
-        }
-
-        .leaderboard-row.top-3 {
-            background: linear-gradient(90deg, rgba(205, 127, 50, 0.08), transparent);
-            border-left: 3px solid var(--bronze);
-        }
-
-        .leaderboard-row.top-3 .rank-number {
-            color: var(--bronze);
-            text-shadow: 0 0 20px rgba(205, 127, 50, 0.4);
-            font-size: 1.2rem;
+        /* Rank Number Styling */
+        .rank-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .rank-number {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-weight: 800;
-            font-size: 1.1rem;
+            font-size: 1rem;
+            border-radius: 8px;
+            position: relative;
         }
 
+        .rank-1 {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 215, 0, 0.1));
+            color: var(--gold);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+        }
+
+        .rank-2 {
+            background: linear-gradient(135deg, rgba(192, 192, 192, 0.2), rgba(192, 192, 192, 0.1));
+            color: var(--silver-rank);
+            border: 1px solid rgba(192, 192, 192, 0.3);
+            box-shadow: 0 0 15px rgba(192, 192, 192, 0.2);
+        }
+
+        .rank-3 {
+            background: linear-gradient(135deg, rgba(205, 127, 50, 0.2), rgba(205, 127, 50, 0.1));
+            color: var(--bronze);
+            border: 1px solid rgba(205, 127, 50, 0.3);
+            box-shadow: 0 0 15px rgba(205, 127, 50, 0.2);
+        }
+
+        .rank-normal {
+            background: var(--navy-card);
+            color: var(--silver);
+            border: 1px solid var(--navy-border);
+        }
+
+        /* Player Info */
         .player-info {
             display: flex;
             align-items: center;
@@ -399,7 +402,8 @@ website_code = '''<!DOCTYPE html>
         }
 
         .player-avatar {
-            width: 48px; height: 48px;
+            width: 40px;
+            height: 40px;
             border-radius: 8px;
             image-rendering: pixelated;
             border: 2px solid var(--navy-border);
@@ -415,17 +419,23 @@ website_code = '''<!DOCTYPE html>
         .player-name {
             font-weight: 600;
             color: var(--white);
+            font-size: 1rem;
         }
 
-        /* Tier Badges */
+        /* Tier Badge */
+        .tier-cell {
+            display: flex;
+            justify-content: flex-end;
+        }
+
         .tier-badge {
             display: inline-flex;
             align-items: center;
             gap: 0.3rem;
-            padding: 0.4rem 0.8rem;
-            border-radius: 8px;
+            padding: 0.35rem 0.7rem;
+            border-radius: 6px;
             font-weight: 700;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             text-transform: uppercase;
             letter-spacing: 1px;
             border: 1px solid;
@@ -486,25 +496,6 @@ website_code = '''<!DOCTYPE html>
 
         .footer-text span { color: var(--ice-blue); }
 
-        /* Glow animations */
-        .glow-gold { animation: glowGold 2s ease-in-out infinite alternate; }
-        @keyframes glowGold {
-            from { box-shadow: 0 0 10px rgba(255, 215, 0, 0.2); }
-            to { box-shadow: 0 0 30px rgba(255, 215, 0, 0.4), 0 0 60px rgba(255, 215, 0, 0.1); }
-        }
-
-        .glow-silver { animation: glowSilver 2s ease-in-out infinite alternate; }
-        @keyframes glowSilver {
-            from { box-shadow: 0 0 10px rgba(192, 192, 192, 0.2); }
-            to { box-shadow: 0 0 30px rgba(192, 192, 192, 0.3), 0 0 60px rgba(192, 192, 192, 0.1); }
-        }
-
-        .glow-bronze { animation: glowBronze 2s ease-in-out infinite alternate; }
-        @keyframes glowBronze {
-            from { box-shadow: 0 0 10px rgba(205, 127, 50, 0.2); }
-            to { box-shadow: 0 0 30px rgba(205, 127, 50, 0.3), 0 0 60px rgba(205, 127, 50, 0.1); }
-        }
-
         /* Loading & Error */
         .loading {
             text-align: center;
@@ -549,14 +540,52 @@ website_code = '''<!DOCTYPE html>
 
         /* Responsive */
         @media (max-width: 768px) {
+            .nav-container {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+            
+            .nav-center {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .search-nav input {
+                width: 150px;
+            }
+            
+            .search-nav input:focus {
+                width: 180px;
+            }
+            
             .hero h1 { font-size: 1.8rem; }
-            .hero-slogan { font-size: 1rem; }
+            .hero-logo { width: 120px; height: 120px; }
+            
             .leaderboard-header, .leaderboard-row {
                 grid-template-columns: 50px 1fr 80px;
+                padding: 0.6rem 1rem;
             }
-            .nav-links { gap: 1rem; }
-            .hero-stats { gap: 1rem; }
-            .stat-card { padding: 1rem 1.5rem; }
+            
+            .rank-number {
+                width: 32px;
+                height: 32px;
+                font-size: 0.85rem;
+            }
+            
+            .player-avatar {
+                width: 32px;
+                height: 32px;
+            }
+            
+            .tier-tabs {
+                gap: 0.3rem;
+            }
+            
+            .tier-tab {
+                padding: 0.4rem 0.7rem;
+                font-size: 0.75rem;
+            }
         }
 
         /* Scrollbar */
@@ -572,68 +601,61 @@ website_code = '''<!DOCTYPE html>
     <div class="bg-grid"></div>
     <div class="snowfall" id="snowfall"></div>
 
-    <!-- Navigation -->
+    <!-- Navigation - MCTiers Style -->
     <nav>
         <div class="nav-container">
             <a href="#" class="logo">
                 <div class="logo-icon">❄️</div>
                 <span class="logo-text mc-font">Blue Ice Tiers</span>
             </a>
-            <div class="nav-links">
-                <a href="#leaderboard">Leaderboard</a>
-                <a href="https://discord.gg/zrU7ebEZm" target="_blank">
-                    <i class="fab fa-discord"></i> Discord
+            
+            <div class="nav-center">
+                <a href="#" class="active">Home</a>
+                <a href="#leaderboard">Rankings</a>
+                <a href="https://discord.gg/zrU7ebEZm" target="_blank">Discord</a>
+            </div>
+            
+            <div class="nav-right">
+                <div class="search-nav">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search player..." oninput="filterPlayers()">
+                </div>
+                <a href="https://discord.gg/zrU7ebEZm" target="_blank" class="discord-btn">
+                    <i class="fab fa-discord"></i> Join
                 </a>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
+    <!-- Hero Section - Logo Only -->
     <section class="hero">
+        <img src="https://mc-heads.net/avatar/BlueIceTiers/180" alt="Blue Ice Tiers Logo" class="hero-logo" id="heroLogo">
         <h1 class="mc-font">Blue Ice Tiers</h1>
-        <p class="hero-slogan">"Climb the <span>Frozen Ladder</span>"</p>
-        
-        <div class="hero-stats" id="heroStats">
-            <div class="stat-card">
-                <div class="stat-value" id="totalPlayers">0</div>
-                <div class="stat-label">Ranked Players</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-value" id="highestTier">-</div>
-                <div class="stat-label">Highest Tier</div>
-            </div>
-        </div>
     </section>
 
     <!-- Main Content -->
     <div class="container" id="leaderboard">
-        <!-- Controls -->
-        <div class="controls">
-            <div class="search-box">
-                <i class="fas fa-search"></i>
-                <input type="text" id="searchInput" placeholder="Search players..." oninput="filterPlayers()">
-            </div>
-            <select class="filter-select" id="tierFilter" onchange="filterPlayers()">
-                <option value="all">All Tiers</option>
-                <option value="HT1">HT1</option>
-                <option value="LT1">LT1</option>
-                <option value="HT2">HT2</option>
-                <option value="LT2">LT2</option>
-                <option value="HT3">HT3</option>
-                <option value="LT3">LT3</option>
-                <option value="HT4">HT4</option>
-                <option value="LT4">LT4</option>
-                <option value="HT5">HT5</option>
-                <option value="LT5">LT5</option>
-            </select>
+        <!-- Tier Filter Tabs -->
+        <div class="tier-tabs">
+            <div class="tier-tab active" onclick="filterByTier('all')">All</div>
+            <div class="tier-tab" onclick="filterByTier('HT1')">HT1</div>
+            <div class="tier-tab" onclick="filterByTier('LT1')">LT1</div>
+            <div class="tier-tab" onclick="filterByTier('HT2')">HT2</div>
+            <div class="tier-tab" onclick="filterByTier('LT2')">LT2</div>
+            <div class="tier-tab" onclick="filterByTier('HT3')">HT3</div>
+            <div class="tier-tab" onclick="filterByTier('LT3')">LT3</div>
+            <div class="tier-tab" onclick="filterByTier('HT4')">HT4</div>
+            <div class="tier-tab" onclick="filterByTier('LT4')">LT4</div>
+            <div class="tier-tab" onclick="filterByTier('HT5')">HT5</div>
+            <div class="tier-tab" onclick="filterByTier('LT5')">LT5</div>
         </div>
 
         <!-- Leaderboard -->
         <div class="leaderboard-container">
             <div class="leaderboard-header">
-                <div>Rank</div>
+                <div>#</div>
                 <div>Player</div>
-                <div>Tier</div>
+                <div style="text-align: right;">Tier</div>
             </div>
             <div id="leaderboardBody">
                 <div class="loading">
@@ -666,9 +688,12 @@ website_code = '''<!DOCTYPE html>
     <script>
         // ==================== CONFIG ====================
         // REPLACE WITH YOUR JSONBIN VALUES
-        const JSONBIN_API_KEY = "$2a$10$ak0gxLUB4p.GmasjTm71Peesp9GOJp3XXSLCatxc/e5LcINyX2qWi";
-        const JSONBIN_BIN_ID = "6a074136250b1311c355b2d8";
+        const JSONBIN_API_KEY = "$2a$10$oa9N.cjWKW.uDuwPxpK4AOEs.3un2U8/kNH54UU5FqKf3mLUNldh6";
+        const JSONBIN_BIN_ID = "6a074d32250b1311c3560795";
         const JSONBIN_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`;
+
+        // REPLACE WITH YOUR ACTUAL LOGO URL
+        const LOGO_URL = "YOUR_LOGO_URL_HERE";
 
         // Tier configuration
         const TIER_ORDER = {
@@ -690,10 +715,17 @@ website_code = '''<!DOCTYPE html>
         // State
         let allPlayers = [];
         let filteredPlayers = [];
+        let currentTierFilter = 'all';
 
         // Initialize
         function init() {
             createSnowfall();
+            
+            // Set logo if provided
+            if (LOGO_URL && LOGO_URL !== "YOUR_LOGO_URL_HERE") {
+                document.getElementById('heroLogo').src = LOGO_URL;
+            }
+            
             fetchLeaderboard();
             setInterval(fetchLeaderboard, 30000);
         }
@@ -717,7 +749,6 @@ website_code = '''<!DOCTYPE html>
                 });
                 
                 filterPlayers();
-                updateStats();
                 updateTimestamp();
             } catch (err) {
                 document.getElementById('leaderboardBody').innerHTML = `
@@ -731,14 +762,28 @@ website_code = '''<!DOCTYPE html>
             }
         }
 
+        // Filter by tier tab
+        function filterByTier(tier) {
+            currentTierFilter = tier;
+            
+            // Update active tab
+            document.querySelectorAll('.tier-tab').forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.textContent === tier || (tier === 'all' && tab.textContent === 'All')) {
+                    tab.classList.add('active');
+                }
+            });
+            
+            filterPlayers();
+        }
+
         // Filter and render
         function filterPlayers() {
             const search = document.getElementById('searchInput').value.toLowerCase();
-            const tier = document.getElementById('tierFilter').value;
             
             filteredPlayers = allPlayers.filter(p => {
                 const matchSearch = p.name.toLowerCase().includes(search);
-                const matchTier = tier === 'all' || p.tier === tier;
+                const matchTier = currentTierFilter === 'all' || p.tier === currentTierFilter;
                 return matchSearch && matchTier;
             });
             
@@ -762,13 +807,17 @@ website_code = '''<!DOCTYPE html>
             container.innerHTML = filteredPlayers.map((player, index) => {
                 const rank = index + 1;
                 const tierClass = TIER_COLORS[player.tier] || 'tier-ht3';
-                const topClass = rank === 1 ? 'top-1 glow-gold' : 
-                                rank === 2 ? 'top-2 glow-silver' : 
-                                rank === 3 ? 'top-3 glow-bronze' : '';
+                
+                let rankClass = 'rank-normal';
+                if (rank === 1) rankClass = 'rank-1';
+                else if (rank === 2) rankClass = 'rank-2';
+                else if (rank === 3) rankClass = 'rank-3';
                 
                 return `
-                    <div class="leaderboard-row ${topClass}">
-                        <div class="rank-number">#${rank}</div>
+                    <div class="leaderboard-row">
+                        <div class="rank-cell">
+                            <div class="rank-number ${rankClass}">${rank}</div>
+                        </div>
                         <div class="player-info">
                             <img src="https://mc-heads.net/avatar/${encodeURIComponent(player.name)}/64" 
                                  alt="${player.name}" 
@@ -776,7 +825,7 @@ website_code = '''<!DOCTYPE html>
                                  onerror="this.src='https://mc-heads.net/avatar/MHF_Steve/64'">
                             <span class="player-name">${player.name}</span>
                         </div>
-                        <div>
+                        <div class="tier-cell">
                             <span class="tier-badge ${tierClass}">
                                 <i class="fas fa-shield-alt"></i> ${player.tier}
                             </span>
@@ -784,20 +833,6 @@ website_code = '''<!DOCTYPE html>
                     </div>
                 `;
             }).join('');
-        }
-
-        // Update stats
-        function updateStats() {
-            document.getElementById('totalPlayers').textContent = allPlayers.length;
-            
-            if (allPlayers.length > 0) {
-                const best = allPlayers.reduce((best, p) => 
-                    TIER_ORDER[p.tier] < TIER_ORDER[best.tier] ? p : best
-                );
-                document.getElementById('highestTier').textContent = best.tier;
-            } else {
-                document.getElementById('highestTier').textContent = '-';
-            }
         }
 
         // Update timestamp
@@ -834,6 +869,5 @@ website_code = '''<!DOCTYPE html>
 with open('/mnt/agents/output/index.html', 'w', encoding='utf-8') as f:
     f.write(website_code)
 
-print("Website code saved successfully!")
+print("Updated website code saved successfully!")
 print(f"File size: {len(website_code)} characters")
-
