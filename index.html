@@ -1,9 +1,10 @@
 
-# Let me create the updated website with MCTiers layout + Blue Ice theme
-# - Hero section with logo (no slogan)
-# - Search in top nav like MCTiers
-# - Top 3 with colored rank backgrounds
-# - Blue ice theme preserved
+# Let me create the updated website code with MCTiers-style layout
+# - Rank with colored background
+# - Player avatar + name
+# - Region badge
+# - Tier badge
+# - No logo in hero, no tier tabs
 
 website_code = '''<!DOCTYPE html>
 <html lang="en">
@@ -89,7 +90,7 @@ website_code = '''<!DOCTYPE html>
             mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
         }
 
-        /* Nav - MCTiers Style */
+        /* Nav */
         nav {
             position: sticky;
             top: 0;
@@ -223,10 +224,10 @@ website_code = '''<!DOCTYPE html>
             box-shadow: 0 0 20px rgba(88, 101, 242, 0.4);
         }
 
-        /* Hero Section - Logo Only */
+        /* Hero - Title Only */
         .hero {
             text-align: center;
-            padding: 4rem 2rem 3rem;
+            padding: 3rem 2rem 2rem;
             position: relative;
             overflow: hidden;
         }
@@ -241,24 +242,8 @@ website_code = '''<!DOCTYPE html>
             z-index: -1;
         }
 
-        .hero-logo {
-            width: 180px;
-            height: 180px;
-            border-radius: 20px;
-            object-fit: cover;
-            border: 3px solid var(--ice-blue);
-            box-shadow: 0 0 40px var(--ice-glow), 0 0 80px rgba(0, 212, 255, 0.2);
-            animation: logoPulse 3s ease-in-out infinite;
-        }
-
-        @keyframes logoPulse {
-            0%, 100% { box-shadow: 0 0 40px var(--ice-glow), 0 0 80px rgba(0, 212, 255, 0.2); }
-            50% { box-shadow: 0 0 60px var(--ice-glow), 0 0 100px rgba(0, 212, 255, 0.3); }
-        }
-
         .hero h1 {
             font-size: 2.5rem;
-            margin-top: 1.5rem;
             background: linear-gradient(135deg, var(--ice-blue), #fff, var(--ice-blue));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -273,40 +258,6 @@ website_code = '''<!DOCTYPE html>
             padding: 0 2rem 2rem;
         }
 
-        /* Tier Filter Tabs */
-        .tier-tabs {
-            display: flex;
-            gap: 0.5rem;
-            margin-bottom: 1.5rem;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .tier-tab {
-            padding: 0.5rem 1rem;
-            background: var(--navy-card);
-            border: 1px solid var(--navy-border);
-            border-radius: 8px;
-            color: var(--silver);
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            text-transform: uppercase;
-        }
-
-        .tier-tab:hover {
-            border-color: var(--ice-blue);
-            color: var(--ice-blue);
-        }
-
-        .tier-tab.active {
-            background: linear-gradient(135deg, var(--ice-blue), #0066ff);
-            color: var(--dark-navy);
-            border-color: var(--ice-blue);
-            box-shadow: 0 0 15px var(--ice-glow);
-        }
-
         /* Leaderboard - MCTiers Style */
         .leaderboard-container {
             background: var(--glass-bg);
@@ -319,7 +270,7 @@ website_code = '''<!DOCTYPE html>
 
         .leaderboard-header {
             display: grid;
-            grid-template-columns: 60px 1fr 100px;
+            grid-template-columns: 60px 1fr 80px 100px;
             padding: 1rem 1.5rem;
             background: rgba(0, 212, 255, 0.05);
             border-bottom: 1px solid var(--glass-border);
@@ -332,7 +283,7 @@ website_code = '''<!DOCTYPE html>
 
         .leaderboard-row {
             display: grid;
-            grid-template-columns: 60px 1fr 100px;
+            grid-template-columns: 60px 1fr 80px 100px;
             padding: 0.8rem 1.5rem;
             border-bottom: 1px solid rgba(26, 39, 68, 0.5);
             align-items: center;
@@ -348,7 +299,7 @@ website_code = '''<!DOCTYPE html>
             border-bottom: none;
         }
 
-        /* Rank Number Styling */
+        /* Rank Number with colored background */
         .rank-cell {
             display: flex;
             align-items: center;
@@ -421,6 +372,30 @@ website_code = '''<!DOCTYPE html>
             color: var(--white);
             font-size: 1rem;
         }
+
+        /* Region Badge */
+        .region-cell {
+            display: flex;
+            justify-content: center;
+        }
+
+        .region-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.35rem 0.7rem;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid;
+        }
+
+        .region-na { background: rgba(255, 100, 100, 0.15); color: #ff6464; border-color: rgba(255, 100, 100, 0.3); }
+        .region-eu { background: rgba(100, 255, 100, 0.15); color: #64ff64; border-color: rgba(100, 255, 100, 0.3); }
+        .region-as { background: rgba(255, 200, 100, 0.15); color: #ffc864; border-color: rgba(255, 200, 100, 0.3); }
+        .region-au { background: rgba(100, 200, 255, 0.15); color: #64c8ff; border-color: rgba(100, 200, 255, 0.3); }
 
         /* Tier Badge */
         .tier-cell {
@@ -560,10 +535,9 @@ website_code = '''<!DOCTYPE html>
             }
             
             .hero h1 { font-size: 1.8rem; }
-            .hero-logo { width: 120px; height: 120px; }
             
             .leaderboard-header, .leaderboard-row {
-                grid-template-columns: 50px 1fr 80px;
+                grid-template-columns: 50px 1fr 60px 80px;
                 padding: 0.6rem 1rem;
             }
             
@@ -576,15 +550,6 @@ website_code = '''<!DOCTYPE html>
             .player-avatar {
                 width: 32px;
                 height: 32px;
-            }
-            
-            .tier-tabs {
-                gap: 0.3rem;
-            }
-            
-            .tier-tab {
-                padding: 0.4rem 0.7rem;
-                font-size: 0.75rem;
             }
         }
 
@@ -601,7 +566,7 @@ website_code = '''<!DOCTYPE html>
     <div class="bg-grid"></div>
     <div class="snowfall" id="snowfall"></div>
 
-    <!-- Navigation - MCTiers Style -->
+    <!-- Navigation -->
     <nav>
         <div class="nav-container">
             <a href="#" class="logo">
@@ -627,34 +592,19 @@ website_code = '''<!DOCTYPE html>
         </div>
     </nav>
 
-    <!-- Hero Section - Logo Only -->
+    <!-- Hero - Title Only -->
     <section class="hero">
-        <img src="https://mc-heads.net/avatar/BlueIceTiers/180" alt="Blue Ice Tiers Logo" class="hero-logo" id="heroLogo">
         <h1 class="mc-font">Blue Ice Tiers</h1>
     </section>
 
     <!-- Main Content -->
     <div class="container" id="leaderboard">
-        <!-- Tier Filter Tabs -->
-        <div class="tier-tabs">
-            <div class="tier-tab active" onclick="filterByTier('all')">All</div>
-            <div class="tier-tab" onclick="filterByTier('HT1')">HT1</div>
-            <div class="tier-tab" onclick="filterByTier('LT1')">LT1</div>
-            <div class="tier-tab" onclick="filterByTier('HT2')">HT2</div>
-            <div class="tier-tab" onclick="filterByTier('LT2')">LT2</div>
-            <div class="tier-tab" onclick="filterByTier('HT3')">HT3</div>
-            <div class="tier-tab" onclick="filterByTier('LT3')">LT3</div>
-            <div class="tier-tab" onclick="filterByTier('HT4')">HT4</div>
-            <div class="tier-tab" onclick="filterByTier('LT4')">LT4</div>
-            <div class="tier-tab" onclick="filterByTier('HT5')">HT5</div>
-            <div class="tier-tab" onclick="filterByTier('LT5')">LT5</div>
-        </div>
-
         <!-- Leaderboard -->
         <div class="leaderboard-container">
             <div class="leaderboard-header">
                 <div>#</div>
                 <div>Player</div>
+                <div style="text-align: center;">Region</div>
                 <div style="text-align: right;">Tier</div>
             </div>
             <div id="leaderboardBody">
@@ -687,15 +637,10 @@ website_code = '''<!DOCTYPE html>
 
     <script>
         // ==================== CONFIG ====================
-        // REPLACE WITH YOUR JSONBIN VALUES
         const JSONBIN_API_KEY = "$2a$10$oa9N.cjWKW.uDuwPxpK4AOEs.3un2U8/kNH54UU5FqKf3mLUNldh6";
-        const JSONBIN_BIN_ID = "6a074d32250b1311c3560795";
+        const JSONBIN_BIN_ID = "6a0755fbc0954111d82b67ed";
         const JSONBIN_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`;
 
-        // REPLACE WITH YOUR ACTUAL LOGO URL
-        const LOGO_URL = "YOUR_LOGO_URL_HERE";
-
-        // Tier configuration
         const TIER_ORDER = {
             'HT1': 1, 'LT1': 2,
             'HT2': 3, 'LT2': 4,
@@ -712,25 +657,22 @@ website_code = '''<!DOCTYPE html>
             'HT5': 'tier-ht5', 'LT5': 'tier-lt5'
         };
 
-        // State
+        const REGION_COLORS = {
+            'NA': 'region-na',
+            'EU': 'region-eu',
+            'AS': 'region-as',
+            'AU': 'region-au'
+        };
+
         let allPlayers = [];
         let filteredPlayers = [];
-        let currentTierFilter = 'all';
 
-        // Initialize
         function init() {
             createSnowfall();
-            
-            // Set logo if provided
-            if (LOGO_URL && LOGO_URL !== "YOUR_LOGO_URL_HERE") {
-                document.getElementById('heroLogo').src = LOGO_URL;
-            }
-            
             fetchLeaderboard();
             setInterval(fetchLeaderboard, 30000);
         }
 
-        // Fetch data from JSONBin
         async function fetchLeaderboard() {
             try {
                 const response = await fetch(JSONBIN_URL, {
@@ -762,35 +704,16 @@ website_code = '''<!DOCTYPE html>
             }
         }
 
-        // Filter by tier tab
-        function filterByTier(tier) {
-            currentTierFilter = tier;
-            
-            // Update active tab
-            document.querySelectorAll('.tier-tab').forEach(tab => {
-                tab.classList.remove('active');
-                if (tab.textContent === tier || (tier === 'all' && tab.textContent === 'All')) {
-                    tab.classList.add('active');
-                }
-            });
-            
-            filterPlayers();
-        }
-
-        // Filter and render
         function filterPlayers() {
             const search = document.getElementById('searchInput').value.toLowerCase();
             
             filteredPlayers = allPlayers.filter(p => {
-                const matchSearch = p.name.toLowerCase().includes(search);
-                const matchTier = currentTierFilter === 'all' || p.tier === currentTierFilter;
-                return matchSearch && matchTier;
+                return p.name.toLowerCase().includes(search);
             });
             
             renderLeaderboard();
         }
 
-        // Render
         function renderLeaderboard() {
             const container = document.getElementById('leaderboardBody');
             
@@ -807,6 +730,8 @@ website_code = '''<!DOCTYPE html>
             container.innerHTML = filteredPlayers.map((player, index) => {
                 const rank = index + 1;
                 const tierClass = TIER_COLORS[player.tier] || 'tier-ht3';
+                const regionClass = REGION_COLORS[player.region] || 'region-na';
+                const region = player.region || 'NA';
                 
                 let rankClass = 'rank-normal';
                 if (rank === 1) rankClass = 'rank-1';
@@ -825,6 +750,9 @@ website_code = '''<!DOCTYPE html>
                                  onerror="this.src='https://mc-heads.net/avatar/MHF_Steve/64'">
                             <span class="player-name">${player.name}</span>
                         </div>
+                        <div class="region-cell">
+                            <span class="region-badge ${regionClass}">${region}</span>
+                        </div>
                         <div class="tier-cell">
                             <span class="tier-badge ${tierClass}">
                                 <i class="fas fa-shield-alt"></i> ${player.tier}
@@ -835,14 +763,12 @@ website_code = '''<!DOCTYPE html>
             }).join('');
         }
 
-        // Update timestamp
         function updateTimestamp() {
             const now = new Date();
             document.getElementById('lastUpdated').textContent = 
                 `Last updated: ${now.toLocaleTimeString()}`;
         }
 
-        // Snowfall effect
         function createSnowfall() {
             const container = document.getElementById('snowfall');
             for (let i = 0; i < 50; i++) {
@@ -859,15 +785,13 @@ website_code = '''<!DOCTYPE html>
             }
         }
 
-        // Start
         window.addEventListener('DOMContentLoaded', init);
     </script>
 </body>
 </html>'''
 
-# Save to file
 with open('/mnt/agents/output/index.html', 'w', encoding='utf-8') as f:
     f.write(website_code)
 
-print("Updated website code saved successfully!")
+print("Website code saved!")
 print(f"File size: {len(website_code)} characters")
